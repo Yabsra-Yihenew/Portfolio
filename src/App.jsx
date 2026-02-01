@@ -426,11 +426,11 @@ export default function App() {
                     <div className="space-y-3">
                       <div>
                         <p className="text-xs font-black uppercase tracking-wider text-gray-500">Science</p>
-                        <p className="text-sm text-white">B.Sc. in Computer Science</p>
+                        <p className="text-sm text-white">B.Sc. in Computer Science <br>CGPA - 3.67</br></p>
                       </div>
                       <div>
                         <p className="text-xs font-black uppercase tracking-wider text-gray-500">Business</p>
-                        <p className="text-sm text-white">B.A. in Management</p>
+                        <p className="text-sm text-white">B.A. in Management<br>CGPA - 3.15</br></p>
                       </div>
                     </div>
                   </div>
