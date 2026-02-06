@@ -92,7 +92,7 @@ const Nav = () => {
         </div>
         
         <div className="absolute right-6 hidden lg:block">
-          <a href="#contact" className="bg-white/5 hover:bg-white text-white hover:text-black border border-white/10 px-5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-500">
+          <a href="#contact" className="bg-white text-black hover:bg-blue-500 hover:text-white border border-white/10 px-5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-500">
             Contact
           </a>
         </div>
@@ -427,10 +427,12 @@ export default function App() {
                       <div>
                         <p className="text-xs font-black uppercase tracking-wider text-gray-500">Science</p>
                         <p className="text-sm text-white">B.Sc. in Computer Science</p>
+                        <p className="text-xs text-gray-400 mt-1">CGPA - 3.67</p>
                       </div>
                       <div>
                         <p className="text-xs font-black uppercase tracking-wider text-gray-500">Business</p>
                         <p className="text-sm text-white">B.A. in Management</p>
+                        <p className="text-xs text-gray-400 mt-1">CGPA - 3.15</p>
                       </div>
                     </div>
                   </div>
