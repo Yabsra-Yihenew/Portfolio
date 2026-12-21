@@ -21,6 +21,7 @@ import {
   LineChart,
   X,
   ArrowUp,
+  Download,
   Image as ImageIcon
 } from 'lucide-react';
 
@@ -82,9 +83,9 @@ const Nav = () => {
       scrolled ? 'bg-[#0a0a0b]/90 backdrop-blur-xl border-b border-white/5 py-3 shadow-2xl' : 'bg-transparent py-6'
     }`}>
       <div className="container mx-auto px-6 flex justify-center items-center relative">
-        <div className="flex items-center space-x-6 md:space-x-14 text-[9px] md:text-[11px] font-black uppercase tracking-[0.2em] md:tracking-[0.4em] text-gray-400">
-          {['About', 'Focus', 'Portfolio', 'Vision'].map((item) => (
-            <a key={item} href={`#${item.toLowerCase()}`} className="hover:text-white transition-all duration-300 cursor-pointer relative group py-1">
+        <div className="flex items-center justify-center gap-3 sm:gap-6 md:gap-10 xl:gap-14 font-black uppercase text-gray-400">
+          {['About', 'Experience', 'Focus', 'Portfolio', 'Vision'].map((item) => (
+            <a key={item} href={`#${item.toLowerCase()}`} className="mx-0 text-[9px] sm:text-[10px] md:text-[11px] tracking-[0.08em] sm:tracking-[0.15em] md:tracking-[0.4em] hover:text-white transition-all duration-300 cursor-pointer relative group py-1">
               <span className="relative z-10">{item}</span>
               <span className="absolute -bottom-1 left-1/2 w-0 h-[2px] bg-blue-500 transition-all duration-300 group-hover:w-full group-hover:left-0" />
             </a>
@@ -137,6 +138,220 @@ const FocusCard = ({ icon: Icon, title, description, delay = 0 }) => {
   );
 };
 
+// --- Experience Timeline Data (newest first) ---
+const experiences = [
+  {
+    title: "Young Professional",
+    organisation: "FC Africa, EthiopiAI Programme",
+    dates: "Sep 2026 – Present",
+    bullets: [
+      "Support the team with use-case development and research in Ethiopia's health and education sectors",
+      "Organise webinars on AI topics and internal IPLS sessions",
+      "Work with other departments to support programme delivery",
+      "Automate internal team tasks"
+    ]
+  },
+  {
+    title: "IT Specialist",
+    organisation: "Jethi Software Development PLC",
+    dates: "Aug 2025 – Sep 2026",
+    bullets: [
+      "Provided technical support and maintained computer systems, networks and user devices",
+      "Handled software installation, updates and troubleshooting",
+      "Contributed to maintaining and developing company digital systems and websites",
+      "Prepared company profiles, proposals, technical and business documents and reports"
+    ]
+  },
+  {
+    title: "Machine Learning Intern",
+    organisation: "iCog Labs",
+    dates: "Mar 2025 – Jun 2025",
+    bullets: [
+      "Researched longevity pathways for Rejuve.Bio by analysing genomic data from long-lived Drosophila melanogaster (Methuselah flies) to identify human healthspan targets",
+      "Built and queried biomedical knowledge graphs with Neo4j and Python",
+      "Coordinated team tasks, version control and research documentation on GitHub"
+    ]
+  },
+  {
+    title: "UI Designer",
+    organisation: "iCog",
+    dates: "Nov 2024 – Mar 2025",
+    bullets: [
+      "Designed accessible, user-friendly interfaces for websites and applications",
+      "Worked with developers and product teams to turn user needs into functional designs"
+    ]
+  },
+  {
+    title: "UI Designer (part-time, remote)",
+    organisation: "Assetgallery",
+    dates: "Jun 2024 – Jan 2025",
+    bullets: [
+      "Improved website segmentation to match the client's strategic goals"
+    ]
+  },
+  {
+    title: "Business Development Intern",
+    organisation: "Efuye Gela",
+    dates: "Jun 2024 – Sep 2024",
+    bullets: [
+      "Researched user behaviour and built personas for an educational app for parents and children",
+      "Carried out market research and prepared reports, presentations and business proposals"
+    ]
+  },
+  {
+    title: "UI/UX Designer & Team Lead",
+    organisation: "RDX Delta",
+    dates: "Jun 2023 – Aug 2023",
+    bullets: [
+      "Led a team and coordinated project milestones; improved website segmentation and team coordination"
+    ]
+  }
+];
+
+// Hook lives at the top level of its own component — never inside .map()
+const ExperienceItem = ({ title, organisation, dates, bullets }) => {
+  const [ref, revealed] = useScrollReveal();
+
+  return (
+    <div
+      ref={ref}
+      className={`relative pl-8 sm:pl-12 transition-all duration-1000 transform ${
+        revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+      }`}
+    >
+      <span className="absolute left-0 top-8 w-5 h-5 rounded-full bg-[#0a0a0b] border-2 border-blue-500 flex items-center justify-center shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+        <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+      </span>
+
+      <div className="group p-6 sm:p-8 md:p-10 rounded-3xl bg-white/5 border border-white/10 hover:border-blue-500/50 transition-all duration-500">
+        <span className="inline-block px-3 py-1 mb-4 rounded-full bg-blue-500/10 border border-blue-500/20 text-[11px] font-bold uppercase tracking-wider text-blue-400">
+          {dates}
+        </span>
+        <h4 className="text-xl sm:text-2xl font-bold text-white mb-1 group-hover:text-blue-400 transition-colors">
+          {title}
+        </h4>
+        <p className="text-base font-semibold text-blue-400 mb-5">
+          {organisation}
+        </p>
+        <ul className="space-y-3 text-sm sm:text-base text-gray-400 leading-relaxed">
+          {bullets.map((bullet, idx) => (
+            <li key={idx} className="flex items-start space-x-3">
+              <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-2 shrink-0" />
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+};
+
+// Helper: supports files: ["/documents/a.pdf"] or files: [{ label: "Label", url: "/documents/a.pdf" }]
+const getDocFiles = (project) => {
+  if (!project || !Array.isArray(project.files)) return [];
+  return project.files
+    .filter(Boolean)
+    .map((f) => {
+      if (typeof f === 'string') {
+        return { label: f.split('/').pop(), url: f };
+      }
+      return { label: f.label || (f.url ? f.url.split('/').pop() : ''), url: f.url };
+    })
+    .filter((f) => f.url);
+};
+
+// One shared card component — calls useScrollReveal at its top level (never inside .map)
+const ProjectCard = ({ project, category, onOpen }) => {
+  const [ref, revealed] = useScrollReveal();
+  const liveUrl = project.liveLink || project.link || '';
+  const docFiles = getDocFiles(project);
+
+  return (
+    <div
+      ref={ref}
+      onClick={() => onOpen(project)}
+      className={`!p-0 group cursor-pointer relative rounded-[40px] overflow-hidden bg-white/5 border border-white/10 transition-all duration-1000 transform hover:scale-[1.02] ${
+        revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'
+      }`}
+    >
+      {/* Background Image Container (same style as original cards) */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src={project.image}
+          alt={project.name}
+          className="w-full h-full object-cover opacity-10 group-hover:opacity-30 group-hover:scale-110 transition-all duration-1000"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0f] via-[#0d0d0f]/80 to-transparent" />
+      </div>
+
+      {/* Card Content */}
+      <div className="relative z-10 p-6 sm:p-8 md:p-12 flex flex-col h-full">
+        <div className="flex justify-between items-start gap-4 mb-12 sm:mb-16">
+          <span className="whitespace-nowrap text-[10px] font-black uppercase tracking-[0.15em] sm:tracking-[0.4em] text-blue-500 px-3 py-1.5 sm:px-4 bg-blue-500/10 backdrop-blur-md border border-blue-500/20 rounded-full">{project.type}</span>
+          <div className="p-3 bg-white/5 border border-white/10 rounded-2xl group-hover:bg-blue-500 group-hover:text-white transition-all duration-500 shrink-0">
+            <ArrowUpRight size={24} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-all"/>
+          </div>
+        </div>
+
+        <h4 className="text-2xl md:text-4xl font-black text-white mb-6 group-hover:text-blue-400 transition-colors tracking-tighter">{project.name}</h4>
+        <p className="text-gray-400 text-base md:text-lg mb-10 sm:mb-12 leading-relaxed max-w-sm">{project.desc}</p>
+
+        <div className="mt-auto pt-6 sm:pt-8 border-t border-white/5 flex flex-wrap items-center justify-between gap-4">
+          <span className="text-xs font-black uppercase tracking-[0.25em] sm:tracking-[0.4em] text-gray-500 group-hover:text-white transition-colors">
+            {category === 'documentation' ? 'Preview' : 'Explore'}
+          </span>
+
+          {category === 'tech' ? (
+            liveUrl ? (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-xl bg-blue-500 text-white text-[11px] font-bold uppercase tracking-wider hover:bg-blue-600 transition-colors"
+              >
+                <span>Live Preview</span>
+                <ArrowUpRight size={14} />
+              </a>
+            ) : (
+              <span
+                className="inline-flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-xl bg-white/5 border border-dashed border-blue-500/30 text-blue-300/60 text-[11px] font-bold uppercase tracking-wider"
+              >
+                <span>Live Preview</span>
+                <ArrowUpRight size={14} />
+              </span>
+            )
+          ) : (
+            <div className="flex flex-wrap items-center gap-2" onClick={(e) => e.stopPropagation()}>
+              {docFiles.length > 0 ? (
+                docFiles.map((file, idx) => (
+                  <a
+                    key={idx}
+                    href={file.url}
+                    download
+                    title={file.label}
+                    className="inline-flex items-center space-x-2 max-w-full sm:max-w-[190px] px-3 py-2 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-300 text-[11px] font-bold hover:bg-blue-500 hover:text-white transition-colors"
+                  >
+                    <FileText size={13} className="shrink-0" />
+                    <span className="truncate">{file.label}</span>
+                  </a>
+                ))
+              ) : (
+                <span
+                  title="Document file slot — add PDF paths to files: [] in documentationProjects"
+                  className="w-8 h-8 rounded-full bg-white/5 border border-[#0d0d0f] flex items-center justify-center backdrop-blur-sm"
+                >
+                  <FileText size={13} className="text-blue-400/60" />
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const Modal = ({ isOpen, onClose, project }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
@@ -144,6 +359,10 @@ const Modal = ({ isOpen, onClose, project }) => {
     project.modalImage || project.image,
     ...(project.detailImages || [])
   ].filter(Boolean) : [];
+
+  const liveUrl = project ? (project.liveLink || project.link || '') : '';
+  const isDocProject = !!(project && Array.isArray(project.files));
+  const docFiles = getDocFiles(project);
 
   useEffect(() => {
     if (isOpen) setCurrentSlide(0);
@@ -225,16 +444,45 @@ const Modal = ({ isOpen, onClose, project }) => {
               </div>
             </div>
             
-            {project.link && (
+            {!isDocProject && liveUrl && (
               <div className="mt-10">
                 <a 
-                  href={project.link} 
-                  target="_blank" 
+                  href={liveUrl} 
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center space-x-4 px-10 py-5 bg-white text-black font-black rounded-[24px] transition-all transform hover:-translate-y-1 hover:shadow-2xl hover:shadow-white/10 group"
                 >
-                  <span className="uppercase tracking-widest text-xs">Launch Site</span>
+                  <span className="uppercase tracking-widest text-xs">Live Preview</span>
                   <ArrowUpRight size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 </a>
+              </div>
+            )}
+
+            {isDocProject && (
+              <div className="mt-10">
+                <h4 className="text-xs font-black uppercase tracking-[0.3em] text-blue-500 mb-5 flex items-center space-x-2">
+                  <FileText size={16} />
+                  <span>Documentation Files</span>
+                </h4>
+                {docFiles.length > 0 ? (
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
+                    {docFiles.map((file, idx) => (
+                      <a
+                        key={idx}
+                        href={file.url}
+                        download
+                        className="group inline-flex items-center justify-between space-x-5 px-6 py-4 bg-white text-black font-bold rounded-2xl hover:bg-blue-500 hover:text-white transition-all"
+                      >
+                        <span className="text-sm font-bold">{file.label}</span>
+                        <Download size={18} className="shrink-0" />
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="p-6 rounded-2xl bg-white/5 border border-dashed border-white/15 text-sm text-gray-500 font-medium">
+                    Document files coming soon.
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -291,59 +539,97 @@ export default function App() {
     link.href = Y;
   }, []);
 
-  const projects = [
-    { 
-      name: "Ewnet Solutions", 
-      type: "Venture Foundation", 
+  // TECH CATEGORY: paste each live preview URL into its liveLink string (keep https://...)
+  const techProjects = [
+    {
+      name: "Task Sync",
+      type: "Web Development",
+      desc: "Project management platform for class projects and teamwork.",
+      image: Tech1,
+      modalImage: Tech1,
+      liveLink: ""
+    },
+    {
+      name: "Alem Habesha",
+      type: "Web Development",
+      desc: "Online storefront for the Alem Habesha clothing collection.",
+      image: Tech2,
+      modalImage: Tech2,
+      liveLink: ""
+    },
+    {
+      name: "LeBete",
+      type: "Web Development",
+      desc: "Online grocery storefront for LeBete featuring vegetables and fruit.",
+      image: Tech3,
+      modalImage: Tech3,
+      liveLink: ""
+    },
+    {
+      name: "Task Tracker",
+      type: "Web Development",
+      desc: "Task tracking dashboard with tasks, KPIs, milestones, and progress statuses.",
+      image: Tech4,
+      modalImage: Tech4,
+      liveLink: ""
+    },
+    {
+      name: "Ewnet Solutions",
+      type: "Venture Foundation",
       desc: "The central hub for our technology-driven ecosystem, focusing on agile delivery and client scaling.",
       longDesc: "Ewnet Solutions serves as the primary gateway for digital transformation. This platform integrates complex client requirements with streamlined development workflows, ensuring that every solution delivered is both technically sound and business-aligned.",
       link: "https://ewnetsolutions.netlify.app",
+      liveLink: "https://ewnetsolutions.netlify.app",
       image: EwnetSolutionLogo,
       modalImage: EwnetS1,
-      detailImages: [EwnetS2, EwnetS3],
-      tech: ["Next.js", "Tailwind CSS", "Cloud Architecture", "CI/CD"],
-      impactTitle: "Global Scalability",
-      impactDesc: "Infrastructure engineered for high-availability and zero-downtime deployment cycles.",
-      impactStat: "99.9% Uptime"
+      detailImages: [EwnetS2, EwnetS3]
     },
-    { 
-      name: "Business Documentation", 
-      type: "Strategic Services", 
-      desc: "Professional business profiles and strategic proposals designed to secure partnerships.",
-      longDesc: "We craft high-impact business documentation that communicates value clearly and persuasively. From comprehensive company profiles to detailed project proposals, our documents are designed to align with industry standards and help businesses secure critical opportunities.",
-      image: Bens,
-      modalImage: Bens,
-      detailImages: [Bensp, Telemedicine, Yesi],
-      tech: ["Adobe InDesign", "Copywriting", "Strategic Planning", "Branding"],
-      impactTitle: "Strategic Growth",
-      impactDesc: "Facilitating partnerships through clear, professional communication.",
-      impactStat: "High Conversion"
-    },
-    { 
-      name: "Website Development", 
-      type: "Web Engineering", 
-      desc: "Scalable digital platforms engineered for performance, accessibility, and long-term growth.",
-      longDesc: "We don't just build websites; we build digital assets. By combining clean code with strategic design, we create fast, secure, and scalable web platforms that drive user engagement and business growth.",
-      image: Tech1,
-      modalImage: Tech1,
-      detailImages: [Tech2, Tech3, Tech4],
-      tech: ["React", "Next.js", "Tailwind", "Node.js"],
-      impactTitle: "Digital Impact",
-      impactDesc: "Enhanced online visibility and user engagement through performance-first engineering.",
-      impactStat: "Fast Load Times"
-    },
-    { 
-      name: "UI Design & Graphics", 
-      type: "Creative Design", 
+    {
+      name: "UI Design & Graphics",
+      type: "Creative Design",
       desc: "Compelling visual narratives and intuitive interfaces that elevate brand presence.",
       longDesc: "Design is the silent ambassador of your brand. We craft pixel-perfect user interfaces and comprehensive graphic assets—from logos to marketing collateral—that ensure your digital presence is not only functional but unforgettable.",
       image: ui1,
       modalImage: ui1,
       detailImages: [ui2, Alemhabesha, Img3, Img4, cover, nova],
-      tech: ["Figma", "Photoshop", "Illustrator", "Brand Identity"],
-      impactTitle: "Visual Impact",
-      impactDesc: "Enhanced user engagement through consistent and accessible design systems.",
-      impactStat: "High Retention"
+      liveLink: ""
+    }
+  ];
+
+  // DOCUMENTATION RELATED: put your PDF/files in public/documents/ and list them in each files: [] array.
+  // Each item in files can be a simple path string "/documents/file.pdf" or { label: "Button Label", url: "/documents/file.pdf" }.
+  const documentationProjects = [
+    {
+      name: "Ben's Company Profile",
+      type: "Company Profile",
+      desc: "Company profile prepared for Ben's.",
+      image: Bens,
+      modalImage: Bens,
+      files: []
+    },
+    {
+      name: "Ben's Business Proposal",
+      type: "Business Proposal",
+      desc: "Business proposal prepared for Ben's.",
+      image: Bensp,
+      modalImage: Bensp,
+      files: []
+    },
+    {
+      name: "Telemedicine Business Proposal",
+      type: "Business Proposal",
+      desc: "Telemedicine proposal for GIZE PLC on healthcare access for women in rural Africa — prepared by Ewnet Solutions.",
+      image: Telemedicine,
+      modalImage: Telemedicine,
+      files: []
+    },
+    {
+      name: "YesI Clothing Business Plan",
+      type: "Business Plan",
+      desc: "Business plan prepared for YesI Clothing.",
+      image: Yesi,
+      modalImage: Yesi,
+      files: []
     }
   ];
 
@@ -373,25 +659,28 @@ export default function App() {
             
             <h1 className="text-5xl md:text-9xl font-black text-white tracking-tighter mb-8 leading-[0.9] md:leading-[0.85] uppercase">
               Yabsra <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-blue-600">Yihenew.</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-blue-600">Yihenew</span>
             </h1>
 
             <h2 className="text-xl md:text-4xl font-bold text-gray-200 mb-8 tracking-tight">
-              Building Technology for Real Business Impact.
+              {"Computer Science & Management | AI, Data & Digital Solutions"}
             </h2>
             
             <p className="text-base md:text-xl text-gray-400 mb-10 max-w-3xl leading-relaxed font-medium">
-              I am a technology-driven entrepreneur and the founder of <span className="text-white border-b border-blue-500/50 hover:text-blue-400 cursor-pointer transition-colors"><a href="https://ewnetsolutions.netlify.app/" target="_blank" rel="noopener noreferrer">Ewnet Solutions</a> </span>. 
-              I design and build digital products that combine engineering excellence with strategic business value.
+              Building technology and business solutions that make a real difference in Ethiopia and across Africa.
             </p>
 
-            <div className="flex flex-col sm:flex-row space-y-5 sm:space-y-0 sm:space-x-8">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-5 lg:gap-8">
               <a href="#portfolio" className="px-10 py-4 bg-white text-black font-black rounded-2xl hover:bg-blue-500 hover:text-white transition-all transform hover:-translate-y-2 text-center uppercase tracking-widest text-sm shadow-2xl shadow-white/5">
                 View Portfolio
               </a>
               <a href="#contact" className="px-10 py-4 bg-white/5 border border-white/10 text-white font-black rounded-2xl hover:bg-white/10 transition-all flex items-center justify-center space-x-3 uppercase tracking-widest text-sm backdrop-blur-sm">
                 <span>Start a Project</span>
                 <ChevronRight size={18} />
+              </a>
+              <a href="/Yabsra-Yihenew-CV.pdf" download className="px-10 py-4 bg-white/5 border border-white/10 text-white font-black rounded-2xl hover:bg-blue-500/20 hover:border-blue-500/40 transition-all flex items-center justify-center space-x-3 uppercase tracking-widest text-sm backdrop-blur-sm">
+                <span>Download CV</span>
+                <Download size={18} />
               </a>
             </div>
           </div>
@@ -407,16 +696,13 @@ export default function App() {
               <SectionHeading title="Engineering Excellence & Strategic Vision" subtitle="About Me" />
               <div className="space-y-6 text-base md:text-lg text-gray-400 leading-relaxed font-medium">
                 <p>
-                  I’m <span className="text-white">Yabsra Yihenew</span>, a curious builder who believes progress comes from understanding many things, not just one.
+                  Computer Science and Management graduate building AI, data and digital solutions for Ethiopia and Africa. A fast learner who wants to make a real difference.
                 </p>
                 <p>
-                  I’m driven by impact. I enjoy learning how systems work people, businesses, technology, and ideas and connecting them to solve real problems. I don’t limit myself to one field; I think across disciplines, because the best solutions often live between them.
+                  I've worked across IT, machine learning research, UI/UX design and business development. That mix lets me see a problem from both sides: what can be built, and whether it will work for the people and the business behind it.
                 </p>
                 <p>
-                  I see problems as opportunities. I like breaking complexity into clarity, turning ideas into action, and helping others see what’s possible. Whether it’s strategy, systems, design, or execution, I focus on creating work that makes sense, lasts, and matters.
-                </p>
-                <p>
-                  My vision is simple: <span className="text-white">build meaningful solutions, inspire others to think bigger, and leave things better than I found them.</span>
+                  I learn fast by doing the work, asking questions and improving each time, and I want to put what I learn into solutions that last.
                 </p>
                 
                 <div className="grid sm:grid-cols-2 gap-8 pt-8">
@@ -480,6 +766,27 @@ export default function App() {
           </div>
       </section>
 
+      {/* Experience Section */}
+      <section id="experience" className="py-32 bg-[#0a0a0b] relative overflow-hidden">
+        <div className="container mx-auto px-6">
+          <SectionHeading title="Work Experience" subtitle="Experience" centered />
+          <div className="max-w-4xl mx-auto relative">
+            <div className="absolute left-[9px] top-4 bottom-4 w-0.5 bg-white/10" aria-hidden="true" />
+            <div className="space-y-10">
+              {experiences.map((entry) => (
+                <ExperienceItem
+                  key={`${entry.title}-${entry.dates}`}
+                  title={entry.title}
+                  organisation={entry.organisation}
+                  dates={entry.dates}
+                  bullets={entry.bullets}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Focus Areas */}
       <section id="focus" className="py-32">
         <div className="container mx-auto px-6">
@@ -517,56 +824,34 @@ export default function App() {
       <section id="portfolio" className="py-32 bg-[#0d0d0f]">
         <div className="container mx-auto px-6">
           <SectionHeading title="Recent Projects" subtitle="Portfolio" />
-          <div className="grid md:grid-cols-2 gap-12">
-            {projects.map((proj, i) => {
-              const [ref, revealed] = useScrollReveal();
-              return (
-                <div 
-                  key={i} 
-                  ref={ref}
-                  onClick={() => handleOpenProject(proj)}
-                  className={`group cursor-pointer relative rounded-[40px] overflow-hidden bg-white/5 border border-white/10 transition-all duration-1000 transform hover:scale-[1.02] ${
-                    revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'
-                  }`}
-                >
-                  {/* Background Image Container */}
-                  <div className="absolute inset-0 z-0">
-                    <img 
-                      src={proj.image} 
-                      alt={proj.name} 
-                      className="w-full h-full object-cover opacity-10 group-hover:opacity-30 group-hover:scale-110 transition-all duration-1000"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0f] via-[#0d0d0f]/80 to-transparent" />
-                  </div>
+          {/* Tech Category */}
+          <div className="mb-12">
+            <div className="flex items-center space-x-4 mb-10">
+              <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
+                <Code className="text-blue-400" size={24} />
+              </div>
+              <h3 className="text-2xl md:text-4xl font-bold text-white tracking-tight">Tech Category</h3>
+            </div>
+            <div data-category="tech" className="grid md:grid-cols-2 gap-12">
+              {techProjects.map((proj) => (
+                <ProjectCard key={proj.name} project={proj} category="tech" onOpen={handleOpenProject} />
+              ))}
+            </div>
+          </div>
 
-                  {/* Card Content */}
-                  <div className="relative z-10 p-8 md:p-12 flex flex-col h-full">
-                    <div className="flex justify-between items-start mb-16">
-                      <span className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-500 px-4 py-1.5 bg-blue-500/10 backdrop-blur-md border border-blue-500/20 rounded-full">{proj.type}</span>
-                      <div className="p-3 bg-white/5 border border-white/10 rounded-2xl group-hover:bg-blue-500 group-hover:text-white transition-all duration-500">
-                        <ArrowUpRight size={24} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-all"/>
-                      </div>
-                    </div>
-                    
-                    <h4 className="text-3xl md:text-4xl font-black text-white mb-6 group-hover:text-blue-400 transition-colors tracking-tighter">{proj.name}</h4>
-                    <p className="text-gray-400 text-base md:text-lg mb-12 leading-relaxed max-w-sm line-clamp-2">{proj.desc}</p>
-                    
-                    <div className="mt-auto pt-8 border-t border-white/5 flex items-center justify-between">
-                      <div className="text-xs font-black uppercase tracking-[0.4em] text-gray-500 group-hover:text-white transition-colors">
-                        Explore
-                      </div>
-                      <div className="flex -space-x-3">
-                         {proj.tech.slice(0, 3).map((_, idx) => (
-                             <div key={idx} className="w-8 h-8 rounded-full bg-white/5 border border-[#0d0d0f] flex items-center justify-center backdrop-blur-sm">
-                                <ImageIcon size={12} className="text-gray-600"/>
-                             </div>
-                         ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+          {/* Documentation Related */}
+          <div className="mt-24 pt-16 border-t border-white/5">
+            <div className="flex items-center space-x-4 mb-10">
+              <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
+                <FileText className="text-blue-400" size={24} />
+              </div>
+              <h3 className="text-2xl md:text-4xl font-bold text-white tracking-tight">Documentation Related</h3>
+            </div>
+            <div data-category="documentation" className="grid md:grid-cols-2 gap-12">
+              {documentationProjects.map((proj) => (
+                <ProjectCard key={proj.name} project={proj} category="documentation" onOpen={handleOpenProject} />
+              ))}
+            </div>
           </div>
         </div>
       </section>

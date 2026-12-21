@@ -1,10 +1,201 @@
-# Portfolio (Vite + React)
+# Yabsra Yihenew — Portfolio Website
 
-Commands:
+Personal portfolio website built with **React 18**, **Vite 7**, **Tailwind CSS 3**, and **Lucide React** icons.
 
-```powershell
+This folder is the **complete source code** of the website. You can run it on your computer, edit the text/images/links yourself, or open it in an AI coding agent (Cursor, VS Code + Copilot, Windsurf, Claude Code, ChatGPT, etc.) and ask it to make changes for you.
+
+---
+
+## 1. Run the website on your computer
+
+### Step A — Install Node.js (one time)
+1. Install **Node.js 22 LTS** (or any version matching `^20.19.0 || >=22.12.0`) from <https://nodejs.org>.
+2. Open **Terminal** (macOS/Linux) or **PowerShell** (Windows).
+3. Check it installed correctly:
+   ```bash
+   node -v
+   npm -v
+   ```
+
+### Step B — Install dependencies and start the dev server
+Run these commands **inside this project folder** (the folder containing `package.json`):
+
+```bash
 npm install
 npm run dev
 ```
 
-Open the URL printed by the dev server to view the app.
+Open the local URL printed in the terminal (usually `http://localhost:5173`). The page automatically reloads whenever you save a file.
+
+Other useful commands:
+
+```bash
+npm run build     # Build production files into the dist/ folder
+npm run preview   # Preview the production build locally
+```
+
+> **Note:** Do not double-click `dist/index.html` directly from your file explorer — browsers block some of its file loading. Use `npm run dev` while editing or `npm run preview` to check a build.
+
+---
+
+## 2. Your next steps — adding Live Preview links and Documentation files
+
+Everything is already wired up. You only add URLs and drop files into folders — **no imports needed for PDFs**:
+
+### A. Live Preview links for Tech Category items (`liveLink`)
+In `src/App.jsx` find **`const techProjects`** (around **line 543**). Each tech development card has a **`liveLink`** field (currently `""` empty, except `Ewnet Solutions` which already links to `https://ewnetsolutions.netlify.app`).
+1. Paste your project's live URL between the quotes (include `https://`):
+   ```js
+   liveLink: "https://your-project.netlify.app",
+   ```
+2. Once `liveLink` has a URL:
+   - The card's `Live Preview` button turns **solid blue and clickable** (opens your site in a new tab, without opening the modal).
+   - Opening the card modal also shows a big white **`Live Preview`** button below the preview image.
+3. While `liveLink` is `""`, the card shows a subtle dashed-outline `Live Preview` badge so no broken links exist on the live site.
+4. Need to add another tech project or another card? Copy one `{ ... }` block inside `techProjects` and set its `name`, `type`, `desc`, `image` (from `Images/`), and `liveLink`. (Cards render via `<ProjectCard>` which handles its own `useScrollReveal` hook safely.)
+
+Current Tech Category cards: `Task Sync` (`Tech1`), `Alem Habesha` (`Tech2`), `LeBete` (`Tech3`), `Task Tracker` (`Tech4`), `Ewnet Solutions`, and `UI Design & Graphics` (kept so none of your existing designs were deleted).
+
+### B. Documentation files for Documentation Related items (`files`)
+Your four documentation covers are now four separate cards under **Documentation Related** (`documentationProjects` in `src/App.jsx` around **line 601**):
+- `Ben's Company Profile` (`Bens.png`)
+- `Ben's Business Proposal` (`BensP.png`)
+- `Telemedicine Business Proposal` (`Telemedicine.png` — GIZE PLC proposal prepared by Ewnet Solutions)
+- `YesI Clothing Business Plan` (`YesI.png`)
+
+To attach your real document files:
+1. Put your PDFs (or `.docx`, etc.) into the folder **`public/documents/`**.
+2. Use simple filenames with **no spaces** (lowercase + hyphens), e.g. `bens-company-profile.pdf`.
+3. In `src/App.jsx`, find that document's `files: []` array inside `documentationProjects` and add the path(s), starting with `/documents/`:
+   ```js
+   // Simple way — filename automatically becomes the button label:
+   files: [
+     "/documents/bens-company-profile.pdf"
+   ]
+
+   // Or with your own button label (you can add several files to one card!):
+   files: [
+     { label: "Download Company Profile (PDF)", url: "/documents/bens-company-profile.pdf" }
+   ]
+   ```
+4. Save! Your listed files appear as **download buttons directly on the card** (with a `Preview` label for viewing the cover in the modal) AND as large buttons in the modal's **`Documentation Files`** section under the cover preview. Before you add files to `files: []`, the modal cleanly says `"Document files coming soon."` instead of showing broken links.
+
+There are two helper notes saved for you inside `public/`:
+- `public/README.md` — explains `og.png` and your CV PDF.
+- `public/documents/README.md` — explains adding documentation files.
+(Both are plain instruction notes for you — Vite copies files in `public/` into `dist/` on build; you can delete the notes after adding your files if you like.)
+
+### C. Also add these yourself (`public/`)
+1. **`public/og.png`** (`1200 × 630` px) — already referenced in `index.html` (`og:image` and `twitter:image` = `https://yabsrayihenew.netlify.app/og.png`).
+2. **`public/Yabsra-Yihenew-CV.pdf`** — already linked by the Hero **Download CV** button at `/Yabsra-Yihenew-CV.pdf`.
+
+---
+
+## 3. Project structure (which files matter)
+
+```text
+Portfolio/
+├── public/                   # Files here are served from site root / and copied to dist/ on build
+│   ├── README.md             # Note: where to put og.png and your CV PDF
+│   ├── documents/
+│   │   └── README.md         # Note: how to put PDFs in public/documents/ and list them in files: []
+│   # You add here: og.png, Yabsra-Yihenew-CV.pdf, and documents/<your-files>.pdf
+├── index.html                # HTML shell: <title>, meta description, Open Graph & Twitter tags
+├── package.json              # Dependencies and npm scripts (dev, build, preview)
+├── package-lock.json         # Exact dependency versions (included for reproducible installs)
+├── vite.config.js            # Vite + React config (binds 0.0.0.0, allows preview proxy hosts)
+├── tailwind.config.cjs       # Tailwind CSS configuration
+├── postcss.config.cjs        # PostCSS / Tailwind processing
+├── Images/                   # ALL portfolio images (keep this exact folder name & capital I!)
+│   ├── Y.png                 # Browser tab icon (favicon)
+│   ├── EwnetSolutionLogo.png, EwnetS1.png, EwnetS2.png, EwnetS3.png
+│   ├── Bens.png, BensP.png, Telemedicine.png, YesI.png
+│   ├── Tech1.png, Tech2.png, Tech3.png, Tech4.png
+│   ├── UI1.png, UI2.png, Alemhabesha.png, 3.png, 4.png, cover.png, Nova.png
+├── src/
+│   ├── main.jsx              # App entry point — mounts React into #root
+│   ├── App.jsx               # ALL page sections, techProjects, documentationProjects, experiences, modal
+│   └── index.css             # Tailwind directives + legacy custom CSS (kept untouched)
+├── AGENTS.md                 # Instructions written specifically for AI coding agents
+└── AI_EDIT_PROMPT.md         # Ready-to-copy prompts you can paste into an AI agent
+```
+
+> **About the `untitled` file in the original repo:** `untitled` is an **old backup draft** of the page that used generic Unsplash stock images. Nothing imports it, and it is never edited or used by the real website. The real website is `src/App.jsx` + the local images in `Images/`. Clean `portfolio-source.zip` packages omit `untitled` so an AI agent will not accidentally edit the wrong file.
+
+---
+
+## 4. Where to edit what (in `src/App.jsx` unless noted)
+
+| What you want to change | Exact place to edit |
+| --- | --- |
+| Browser tab title & description | `index.html` → `<title>` and `<meta name="description">` |
+| Social-share (Open Graph / Twitter) title, text, image URL | `index.html` → `og:*` and `twitter:*` meta tags (image is `https://yabsrayihenew.netlify.app/og.png` — put the actual image at `public/og.png`) |
+| Browser tab icon (favicon) | `Images/Y.png` (loaded in the `useEffect` near line 394 of `src/App.jsx`) |
+| Navigation links (`About`, `Experience`, `Focus`, `Portfolio`, `Vision`) | `Nav` component (~line 73) → `['About', 'Experience', 'Focus', 'Portfolio', 'Vision']` array (~line 85). **Note:** the explicit `mx-0 text-[...] tracking-[...]` classes on each `<a>` are intentional so legacy `nav a` CSS in `src/index.css` doesn't push links off-screen at 375px. |
+| Small pill badge above name (`Technology Entrepreneur · Product Builder`) | Hero `<section>` (~line 480) |
+| Big name (`Yabsra Yihenew`) | Hero `<h1>` (~line 484) |
+| Tagline (`Computer Science & Management | AI, Data & Digital Solutions`) | Hero `<h2>` right under `<h1>` (~line 489) |
+| Short line under the tagline | Hero `<p>` right under `<h2>` (~line 493) |
+| Hero buttons (`View Portfolio`, `Start a Project`, `Download CV`) | (~line 496). `Download CV` links to `/Yabsra-Yihenew-CV.pdf` with the `download` attribute — put the PDF in `public/Yabsra-Yihenew-CV.pdf`. |
+| About Me — the 3 paragraphs | `<section id="about">` (~line 523): three `<p>` elements at the start of `<div className="space-y-6 ...">` |
+| Education degrees & GPAs | Inside `id="about"` (~line 534): `B.Sc. in Computer Science` (`CGPA - 3.67`) and `B.A. in Management` (`CGPA - 3.15`). Kept unchanged. |
+| Key Experience summary card | Next to Education (~line 550). Kept unchanged. |
+| Quote card under About | (~line 582, inside `#about`): `"I build the bridge between great ideas and the technology that makes them real."` |
+| **Work Experience timeline entries (7 roles, newest first)** | **`const experiences = [...]` array** at **line 142** (near top of `src/App.jsx`). Each item has `title`, `organisation`, `dates`, and `bullets` (array of strings). Rendered by `<ExperienceItem>` (~line 212) inside `<section id="experience">` (~line 593, between About and Focus). |
+| Four Focus cards (titles, descriptions, icons) | `<section id="focus">` (~line 614): four `<FocusCard ... />` elements |
+| Tech Category cards (tech development projects + Live Preview links) | `const techProjects` (~line 543) inside `App()`, rendered in `Tech Category` (~line 827). Set `liveLink` to each live site URL. |
+| Documentation Related cards (each document + its files to download) | `const documentationProjects` (~line 601) inside `App()`, rendered in `Documentation Related` (~line 842). Put PDFs in `public/documents/` and paths in `files: []`. Edit `name`, `type`, `desc`, `files`. Cards use `<ProjectCard>` (~line 264). |
+| Vision quote & `Build · Scale · Impact` | `<section id="vision">` (~line 705) |
+| Email, LinkedIn, GitHub, phone, WhatsApp, footer credit | `<footer id="contact">` (~line 723). Kept unchanged, including `"Developed by Ewnet Solutions"`. |
+| Colors & backgrounds | Dark backgrounds `#0a0a0b` and `#0d0d0f`, accents `blue-500` / `blue-400`. Set via Tailwind classes in `src/App.jsx`. |
+| Global CSS / legacy rules | `src/index.css` — **kept untouched**; its legacy rules still apply (see caution below). |
+
+### How to add or replace a portfolio image
+1. Copy your new image into the top-level **`Images/`** folder (exact spelling and capital `I`). For example: `Images/MyProject.png`.
+2. Import it at the top of `src/App.jsx` together with the other image imports:
+   ```jsx
+   import MyProject from '/Images/MyProject.png';
+   ```
+3. Use `MyProject` in `projects` (for example `image: MyProject, modalImage: MyProject`), or in an `<img src={MyProject} alt="..." />` tag.
+
+Files in **`public/`** work differently: do **not** import them in JS (`import ...`). Reference them by root URL — `/Yabsra-Yihenew-CV.pdf` for your CV and `/documents/<filename>.pdf` for documentation files in `public/documents/` — which is already how Download CV and the Documentation `files` list work. The `!p-0` on `<ProjectCard>`'s outer div is intentional: it prevents legacy `.grid > div { padding: 20px }` from adding a double padding frame around cards.
+
+### Important styling note (`src/index.css` legacy rules)
+`src/index.css` includes Tailwind directives plus legacy hand-written CSS after them. For example:
+- `.grid > div` overrides padding/background on direct `div` children of `.grid` (e.g. Focus cards and Education/Key Experience cards).
+- `nav a` sets `font-size: 12px`, `letter-spacing: 0.35em`, and `margin: 0 10px` on nav links unless `<a>` has explicit Tailwind classes for those properties (which is why the Nav `<a>` elements carry `mx-0 text-[9px] sm:text-[10px] md:text-[11px] tracking-[0.08em] ...`).
+
+`src/index.css` was intentionally left unchanged — edit Tailwind classes in `src/App.jsx` for styling adjustments.
+
+---
+
+## 5. How to edit this with an AI coding agent
+
+### Option A — AI editor on your computer (best experience)
+Works with **Cursor**, **Windsurf**, **VS Code + GitHub Copilot (Agent mode)**, **Claude Code**, etc.
+
+1. Unzip `portfolio-source.zip` (if you downloaded the ZIP) and open the `portfolio-source` folder in your AI editor.
+2. Open `AI_EDIT_PROMPT.md` in this project, copy Prompt 1, fill in your requested changes, and paste it into the agent chat.
+3. The agent will read `AGENTS.md`, edit `src/App.jsx` (or `index.html` for metadata), and run `npm run build` to verify.
+
+### Option B — Chat website (ChatGPT, Claude, Gemini) — copy & paste
+1. Open **`portfolio-code-for-ai.md`** (included inside `portfolio-source.zip` and also provided alongside it) and copy its contents — **or** attach `portfolio-code-for-ai.md` to the chat. It already contains the updated source with the Experience section, new Hero/About copy, Download CV link, and metadata tags.
+2. Remind the AI:
+   - Portfolio images live in top-level `Images/` (exact filenames are listed in the file).
+   - Your CV (`Yabsra-Yihenew-CV.pdf`) and social image (`og.png`) are placed in `public/` by you — never invent fake PDFs or fake OG images.
+
+---
+
+## 6. Publish your edited website (free — Netlify)
+
+Your social tags point to `https://yabsrayihenew.netlify.app/`, so on Netlify:
+
+1. Make sure you added `public/og.png` and `public/Yabsra-Yihenew-CV.pdf` first.
+2. Build:
+   ```bash
+   npm run build
+   ```
+3. Deploy to **Netlify**:
+   - **Drag & drop:** Go to <https://app.netlify.com/drop> and drag the generated `dist/` folder.
+   - **From GitHub:** Push your changes and use build command `npm run build` and publish directory `dist`.
+   - Set your site name to `yabsrayihenew.netlify.app` (or update `og:url` in `index.html` to your final domain).
