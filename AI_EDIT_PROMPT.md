@@ -14,19 +14,21 @@ You are working inside my personal portfolio website repository. First read AGEN
 
 Tech stack:
 - React 18 + Vite 7 + Tailwind CSS v3 + lucide-react icons.
-- Almost everything on the page lives in src/App.jsx (sections, `experiences` timeline array + `<ExperienceItem>`, `techProjects` array (`liveLink`) & `documentationProjects` array (`files`) for the two Recent Projects categories, modal slideshow, contact info). Global CSS is in src/index.css (do not edit its legacy rules unless I ask). Images are in the top-level Images/ folder (capital "I") and imported in src/App.jsx using paths like '/Images/Tech1.png'.
+- Almost everything on the page lives in src/App.jsx (sections, `experiences` timeline array + `<ExperienceItem>`, `techProjects` array (`liveLink`) & `documentationProjects` array (`files`) for the two Recent Projects categories, modal slideshow, contact info, and the `theme` state for Light/Dark mode). Global legacy CSS is in src/index.css (do NOT edit it — use Tailwind classes including `!` and `dark:` variants). Theme setup: `index.html` has a pre-paint script + `<style id="theme-base">`, and `tailwind.config.cjs` has `darkMode: 'class'`. Images are in the top-level Images/ folder (capital "I") and imported in src/App.jsx using paths like '/Images/Tech1.png'.
+- Theme rules: Light Mode is the DEFAULT on every fresh visit (ignore `prefers-color-scheme`); Dark Mode is preserved under the `.dark` class on `<html>` (`dark:` Tailwind classes). The navbar Sun/Moon toggle switches themes, saves the user's explicit choice to `localStorage` (`'theme'`), and transitions smoothly (`transition-colors duration-300`). Light palette: `#FAF9F6` background, `#FFFFFF` cards with `#E2E8F0` borders, Navy `#0F4C81` headings, Charcoal `#1E293B` body, Slate `#475569` secondary text, and Amber `#F59E0B` (hover `#D97706`, text `#1E293B`) ONLY on primary CTA buttons/active indicators.
 - Files I add myself in `public/` (do NOT create dummy PDFs or fake images): `public/Yabsra-Yihenew-CV.pdf` (linked at `/Yabsra-Yihenew-CV.pdf`), `public/og.png` (meta tags), and my documentation PDFs in `public/documents/` (referenced in `documentationProjects[].files` as `/documents/...`).
 - Ignore any file named "untitled" if you see it — it is an outdated draft, not used by the website.
 
 What I want you to change:
 1. [Describe your first change clearly — for example: Change my name everywhere from "Yabsra Yihenew" to "Your Name".]
-2. [For example: Change the blue accent color to emerald green (emerald-400 / emerald-500) while keeping the dark #0a0a0b background.]
+2. [For example: Change the Dark Mode blue accent color to emerald green (emerald-400 / emerald-600) while keeping the Dark Mode `#0a0a0b` background and Light Mode palette unchanged.]
 3. [For example: Replace my About Me text with: "..."]
 4. [For example: Update my email to me@example.com, phone to +251..., LinkedIn to https://..., GitHub to https://...]
 5. [For example: Replace the 4 portfolio projects in the `projects` array with these: ... Use /Images/MyNewProject.png which I added to Images/ (or ask me which existing image to use).]
 
 Requirements:
-- Keep the current modern dark aesthetic, responsive mobile layout, scroll-reveal animations, navigation anchor links, and the project detail modal with its image slideshow working.
+- Keep Light Mode as default (never switch first visit to OS dark via prefers-color-scheme) and keep the existing Dark Mode under `.dark` (`dark:` classes) with the working navbar theme toggle and `localStorage` persistence. Keep WCAG AA text contrast (4.5:1 normal, 3:1 large) in both modes.
+- Keep responsive mobile layout (cards must fit at 375px without horizontal overflow, keep `!p-0` on `<ProjectCard>` root), scroll-reveal animations, navigation anchor links, and the project detail modal with its image slideshow working.
 - Preserve my content wherever I did NOT ask for a change.
 - Do not call React hooks inside loops/callbacks (extract a ProjectCard component if you make the project list dynamic/filterable).
 - Do not leave placeholder comments like "// rest of code unchanged".
@@ -59,7 +61,7 @@ Rules for your response:
 1. Return COMPLETE, working contents of every file you changed, each inside its own code block with the exact relative file path written right above it (for example: `src/App.jsx` or `src/index.css` or `index.html`).
 2. NEVER write `// ... rest unchanged`, `// keep existing code`, or any placeholder omission — I am going to copy your code block directly into the file.
 3. If I gave you a new image, give me the exact filename to save it as inside the `Images/` folder and show the import line you added at the top of `src/App.jsx`.
-4. Keep the dark modern design, mobile responsiveness, smooth scrolling, scroll-reveal animations, and the modal image gallery working properly.
+4. Keep both themes working: default Light Mode (#FAF9F6 bg, white cards, Navy #0F4C81 headings, Amber #F59E0B primary CTA only) and the existing Dark Mode under `.dark` (`dark:` classes, saved in localStorage, toggled via navbar Sun/Moon button, never defaulting to OS dark on fresh visit). Keep WCAG AA contrast in both modes, mobile responsiveness, smooth scrolling, scroll-reveal animations, and the modal image gallery working properly.
 5. Do not call React hooks inside `.map()` loops. Keep `useScrollReveal` usage valid.
 6. At the end, list which files I need to replace and remind me to put any new images into the `Images/` folder.
 ```
@@ -87,4 +89,4 @@ Rules for your response:
 - "Add a CV / Resume download button in the Hero section that downloads `/Yabsra-CV.pdf` (tell me which folder to put the PDF in so Vite bundles it — note: for direct file downloads like a PDF, put it in a `public/` folder and link to `/Yabsra-CV.pdf` with a `download` attribute)."
 - "Make the modal gallery have Previous / Next arrow buttons, close when I press the Escape key, and pause autoplay while hovering."
 - "Add a working contact form using Formspree or mailto fallback (explain any setup step I need to do)."
-- "Convert the styling cleanly so it uses only Tailwind utility classes (remove conflicting legacy rules in src/index.css while preserving the exact current visual look) — explain what changed."
+- "Change the spacing of the Experience timeline cards slightly, keeping both Light Mode and Dark Mode styles and WCAG AA contrast intact."

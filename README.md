@@ -136,7 +136,7 @@ Portfolio/
 | Big name (`Yabsra Yihenew`) | Hero `<h1>` (~line 484) |
 | Tagline (`Computer Science & Management | AI, Data & Digital Solutions`) | Hero `<h2>` right under `<h1>` (~line 489) |
 | Short line under the tagline | Hero `<p>` right under `<h2>` (~line 493) |
-| Hero buttons (`View Portfolio`, `Start a Project`, `Download CV`) | (~line 496). `Download CV` links to `/Yabsra-Yihenew-CV.pdf` with the `download` attribute — put the PDF in `public/Yabsra-Yihenew-CV.pdf`. |
+| Hero buttons (`View Portfolio`, `Contact Me`, `Download CV`) | In Hero `<section>` inside `src/App.jsx`. In Light Mode `Contact Me` (`href="#contact"`) is the standout Amber primary CTA button while `View Portfolio` and `Download CV` are clean white outline buttons. `Download CV` links to `/Yabsra-Yihenew-CV.pdf` with the `download` attribute — put the PDF in `public/Yabsra-Yihenew-CV.pdf`. In Dark Mode the buttons keep the dark style. |
 | About Me — the 3 paragraphs | `<section id="about">` (~line 523): three `<p>` elements at the start of `<div className="space-y-6 ...">` |
 | Education degrees & GPAs | Inside `id="about"` (~line 534): `B.Sc. in Computer Science` (`CGPA - 3.67`) and `B.A. in Management` (`CGPA - 3.15`). Kept unchanged. |
 | Key Experience summary card | Next to Education (~line 550). Kept unchanged. |
@@ -147,7 +147,8 @@ Portfolio/
 | Documentation Related cards (each document + its files to download) | `const documentationProjects` (~line 601) inside `App()`, rendered in `Documentation Related` (~line 842). Put PDFs in `public/documents/` and paths in `files: []`. Edit `name`, `type`, `desc`, `files`. Cards use `<ProjectCard>` (~line 264). |
 | Vision quote & `Build · Scale · Impact` | `<section id="vision">` (~line 705) |
 | Email, LinkedIn, GitHub, phone, WhatsApp, footer credit | `<footer id="contact">` (~line 723). Kept unchanged, including `"Developed by Ewnet Solutions"`. |
-| Colors & backgrounds | Dark backgrounds `#0a0a0b` and `#0d0d0f`, accents `blue-500` / `blue-400`. Set via Tailwind classes in `src/App.jsx`. |
+| Light Mode palette (default) | 60% Warm Off-White `#FAF9F6` background, pure white `#FFFFFF` cards with `#E2E8F0` borders and `shadow-sm`; 30% text in Deep Navy `#0F4C81` (headings/brand), Soft Charcoal `#1E293B` (body) and Muted Slate `#475569` (secondary descriptions); 10% Warm Amber `#F59E0B` (`hover` `#D97706`, text `#1E293B`) reserved for primary CTAs (`Contact Me`, footer `Email Me`) and active indicators. Set via unprefixed Tailwind classes in `src/App.jsx`. |
+| Dark Mode palette (`.dark`) | Set via `dark:` Tailwind classes in `src/App.jsx` (keeps original dark backgrounds `#0a0a0b` and `#0d0d0f`, blue `blue-400`/`blue-500` accents and dark card surfaces). Controlled by toggling `.dark` on `<html>` (`tailwind.config.cjs` sets `darkMode: 'class'`). |
 | Global CSS / legacy rules | `src/index.css` — **kept untouched**; its legacy rules still apply (see caution below). |
 
 ### How to add or replace a portfolio image
@@ -160,10 +161,19 @@ Portfolio/
 
 Files in **`public/`** work differently: do **not** import them in JS (`import ...`). Reference them by root URL — `/Yabsra-Yihenew-CV.pdf` for your CV and `/documents/<filename>.pdf` for documentation files in `public/documents/` — which is already how Download CV and the Documentation `files` list work. The `!p-0` on `<ProjectCard>`'s outer div is intentional: it prevents legacy `.grid > div { padding: 20px }` from adding a double padding frame around cards.
 
+### Light & Dark mode (theme toggle)
+- **Light Mode is the default on first visit.** Even if your device/OS uses dark mode (`prefers-color-scheme: dark`), a fresh visit opens in Light Mode. `prefers-color-scheme` is intentionally ignored.
+- **Theme toggle button** (Moon / Sun icon, labelled *Switch to dark mode* / *Switch to light mode*) sits in the navbar (`Nav` in `src/App.jsx`). Clicking it switches smoothly between Light Mode and Dark Mode (`transition-colors duration-300`) by toggling the `.dark` class on `<html>`.
+- **Your choice is remembered** in `localStorage` under key `'theme'` (`'light'` or `'dark'`). Only an explicit saved preference overrides the default — a returning visitor with saved `'dark'` sees Dark Mode immediately on reload.
+- **No flash on reload:** a tiny inline `<script>` in `index.html` runs before first paint and adds `.dark` only when `localStorage.getItem('theme') === 'dark'` (wrapped in `try/catch` for sandboxed iframes). `App` also keeps `.dark` and `color-scheme` in sync with its `theme` state.
+- `tailwind.config.cjs` has `darkMode: 'class'`, so every `dark:` utility only applies when `.dark` is on `<html>` (not via OS media queries).
+- Dark Mode look is preserved under `.dark` (dark `#0a0a0b` / `#0d0d0f` backgrounds, dark cards, blue accents). Only small WCAG AA contrast adjustments were made in Dark Mode: faint small labels use `gray-400` instead of low-contrast `gray-500`/`gray-600`, solid blue buttons with white text use `blue-600` (hover `blue-700`), and blue-tinted badges use `blue-400` text so all text/badges/buttons pass WCAG AA (4.5:1 normal text, 3:1 large text).
+
 ### Important styling note (`src/index.css` legacy rules)
 `src/index.css` includes Tailwind directives plus legacy hand-written CSS after them. For example:
-- `.grid > div` overrides padding/background on direct `div` children of `.grid` (e.g. Focus cards and Education/Key Experience cards).
-- `nav a` sets `font-size: 12px`, `letter-spacing: 0.35em`, and `margin: 0 10px` on nav links unless `<a>` has explicit Tailwind classes for those properties (which is why the Nav `<a>` elements carry `mx-0 text-[9px] sm:text-[10px] md:text-[11px] tracking-[0.08em] ...`).
+- `.grid > div` overrides padding/background/border/radius on direct `div` children of `.grid` (Focus cards, Project cards, Education/Key Experience cards). Card roots use `!` utilities like `!bg-white dark:!bg-white/[0.02]`, `!border-[#E2E8F0] dark:!border-white/[0.06]`, and `!p-0` (Project cards). On sections with `relative`, legacy `section.relative` overrides plain `py-*`, so sections use `!py-44` for spacious vertical padding.
+- `body` in `src/index.css` has a dark gradient (`linear-gradient(#071029, #071833)`); `<style id="theme-base">` in `index.html` overrides it to `#FAF9F6` in Light Mode and keeps the original dark gradient in Dark Mode (`html.dark body`) — without editing `src/index.css`.
+- `nav a` sets `color` unless `<a>` has explicit Tailwind text-color classes (nav links use `text-[#475569] dark:text-gray-400` and explicit `mx-0 text-[9px]...` sizing classes).
 
 `src/index.css` was intentionally left unchanged — edit Tailwind classes in `src/App.jsx` for styling adjustments.
 

@@ -18,6 +18,40 @@
     <meta name="twitter:title" content="Yabsra Yihenew | AI, Data &amp; Digital Solutions" />
     <meta name="twitter:description" content="Computer Science and Management graduate building AI, data and digital solutions for Ethiopia and Africa." />
     <meta name="twitter:image" content="https://yabsrayihenew.netlify.app/og.png" />
+
+    <!-- Theme default is Light Mode: ignore prefers-color-scheme unless user saved 'dark' in localStorage -->
+    <script>
+      (function () {
+        var isDark = false;
+        try {
+          isDark = window.localStorage.getItem('theme') === 'dark';
+        } catch (e) {
+          isDark = false;
+        }
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+      })();
+    </script>
+    <!-- Base page colors for both themes (keeps legacy src/index.css untouched, overrides body gradient in light) -->
+    <style id="theme-base">
+      html {
+        background-color: #FAF9F6;
+        color-scheme: light;
+      }
+      html.dark {
+        background-color: #0a0a0b;
+        color-scheme: dark;
+      }
+      html body {
+        background-color: #FAF9F6;
+        background-image: none;
+        color: #1E293B;
+      }
+      html.dark body {
+        background: linear-gradient(180deg, #071029 0%, #071833 100%);
+        color: var(--text);
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
