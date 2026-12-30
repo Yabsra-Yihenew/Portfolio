@@ -83,7 +83,7 @@ const Nav = ({ theme, onToggleTheme }) => {
   return (
     <nav className={`fixed top-0 w-full z-40 transition-colors duration-300 ${
       scrolled
-        ? 'bg-[#FAF9F6]/95 dark:bg-[#0a0a0b]/90 backdrop-blur-xl border-b border-[#E2E8F0] dark:border-white/5 py-3 shadow-sm dark:shadow-2xl'
+        ? 'bg-white/90 dark:bg-[#0a0a0b]/90 backdrop-blur-xl border-b border-[#D8E4F8] dark:border-white/5 py-3 shadow-[0_8px_30px_rgba(15,76,129,0.10)] dark:shadow-2xl'
         : 'bg-transparent py-4 sm:py-6'
     }`}>
       <div className="container mx-auto !px-3 sm:!px-6 flex justify-center items-center relative">
@@ -103,13 +103,13 @@ const Nav = ({ theme, onToggleTheme }) => {
           title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           aria-pressed={theme === 'dark'}
           data-theme-toggle
-          className="ml-2 sm:ml-6 shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full border bg-white text-[#0F4C81] border-[#E2E8F0] shadow-sm hover:bg-[#0F4C81]/10 hover:border-[#0F4C81]/40 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C81] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F6] dark:bg-white/5 dark:text-gray-300 dark:border-white/10 dark:hover:bg-white/10 dark:hover:text-white dark:shadow-none dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-[#0a0a0b] cursor-pointer"
+          className="ml-2 sm:ml-6 shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full border border-transparent bg-gradient-to-br from-[#0F4C81] to-blue-600 text-white shadow-md shadow-blue-900/20 hover:shadow-lg hover:to-blue-700 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C81] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-none dark:bg-white/5 dark:text-gray-300 dark:border-white/10 dark:hover:bg-white/10 dark:hover:text-white dark:shadow-none dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-[#0a0a0b] cursor-pointer"
         >
           {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
         </button>
 
         <div className="absolute right-6 hidden lg:block">
-          <a href="#contact" className="mx-0 bg-white text-[#0F4C81] hover:bg-[#0F4C81] hover:text-white border border-[#E2E8F0] dark:bg-white dark:text-black dark:hover:bg-blue-600 dark:hover:text-white dark:border-white/10 px-5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-colors duration-300">
+          <a href="#contact" className="mx-0 bg-[#0F4C81] text-white hover:bg-[#0D3E6B] border border-transparent shadow-md shadow-blue-900/20 hover:shadow-lg dark:bg-white dark:text-black dark:hover:bg-blue-600 dark:hover:text-white dark:border-white/10 dark:shadow-none px-5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-300">
             Contact
           </a>
         </div>
@@ -129,6 +129,7 @@ const SectionHeading = ({ title, subtitle, centered = false }) => {
     >
       <h2 className="text-xs font-black tracking-[0.5em] uppercase text-[#0F4C81] dark:text-blue-500 mb-4">{subtitle}</h2>
       <h3 className="text-3xl md:text-5xl font-bold text-[#0F4C81] dark:text-white tracking-tighter leading-tight">{title}</h3>
+      <div aria-hidden="true" className={`mt-6 h-1.5 w-20 rounded-full bg-gradient-to-r from-[#0F4C81] via-blue-500 to-[#F59E0B] dark:hidden ${centered ? 'mx-auto' : ''}`} />
     </div>
   );
 };
@@ -139,12 +140,13 @@ const FocusCard = ({ icon: Icon, title, description, delay = 0 }) => {
     <div 
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`!p-9 !rounded-3xl dark:!rounded-[18px] !bg-white dark:!bg-white/[0.02] border !border-[#E2E8F0] dark:!border-white/[0.06] shadow-sm dark:shadow-none hover:-translate-y-1 dark:hover:translate-y-0 hover:shadow-md hover:!border-[#0F4C81]/30 transition-all duration-300 group transform ${
+      className={`relative overflow-hidden !p-9 !rounded-3xl dark:!rounded-[18px] !bg-[#F8FAFF] dark:!bg-white/[0.02] border !border-[#D8E4F8] dark:!border-white/[0.06] shadow-[0_10px_35px_rgba(15,76,129,0.10)] dark:shadow-none hover:-translate-y-1.5 dark:hover:translate-y-0 hover:shadow-[0_24px_55px_rgba(15,76,129,0.18)] hover:!border-blue-300 transition-all duration-300 group transform ${
         revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
       }`}
     >
-      <div className="w-14 h-14 rounded-2xl bg-[#0F4C81]/10 border border-[#0F4C81]/15 dark:bg-blue-500/10 dark:border-blue-500/20 flex items-center justify-center mb-8 group-hover:bg-[#0F4C81] dark:group-hover:bg-blue-500 transition-all duration-500 group-hover:rotate-6">
-        <Icon className="text-[#0F4C81] group-hover:text-white dark:text-blue-400 dark:group-hover:text-white transition-colors" size={28} />
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#0F4C81] via-blue-500 to-[#F59E0B] dark:hidden" />
+      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0F4C81] to-blue-600 text-white border border-transparent shadow-lg shadow-blue-900/25 dark:bg-none dark:bg-blue-500/10 dark:border-blue-500/20 dark:text-blue-400 dark:shadow-none flex items-center justify-center mb-8 dark:group-hover:bg-blue-500 transition-all duration-500 group-hover:rotate-6 group-hover:scale-110">
+        <Icon className="text-white dark:text-blue-400 dark:group-hover:text-white transition-colors" size={28} />
       </div>
       <h4 className="text-2xl font-bold text-[#0F4C81] dark:text-white mb-4 transition-colors">{title}</h4>
       <p className="text-[#475569] dark:text-gray-400 text-base leading-relaxed transition-colors">
@@ -235,12 +237,12 @@ const ExperienceItem = ({ title, organisation, dates, bullets }) => {
         revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
       }`}
     >
-      <span className="absolute left-0 top-8 w-5 h-5 rounded-full bg-[#FAF9F6] dark:bg-[#0a0a0b] border-2 border-[#0F4C81] dark:border-blue-500 flex items-center justify-center shadow-none dark:shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+      <span className="absolute left-0 top-8 w-5 h-5 rounded-full bg-white dark:bg-[#0a0a0b] border-2 border-[#0F4C81] dark:border-blue-500 flex items-center justify-center shadow-[0_0_0_4px_rgba(15,76,129,0.12)] dark:shadow-[0_0_15px_rgba(59,130,246,0.4)]">
         <span className="w-1.5 h-1.5 rounded-full bg-[#0F4C81] dark:bg-blue-500" />
       </span>
 
-      <div className="group p-8 sm:p-10 md:p-12 rounded-3xl bg-white dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 shadow-sm dark:shadow-none hover:-translate-y-1 dark:hover:translate-y-0 hover:shadow-md hover:border-[#0F4C81]/30 dark:hover:border-blue-500/50 transition-all duration-300">
-        <span className="inline-block px-3 py-1 mb-4 rounded-full bg-[#0F4C81]/10 border border-[#0F4C81]/20 text-[11px] font-bold uppercase tracking-wider text-[#0F4C81] dark:bg-blue-500/10 dark:border-blue-500/20 dark:text-blue-400">
+      <div className="group p-8 sm:p-10 md:p-12 rounded-3xl bg-gradient-to-br from-white to-[#EFF6FF] dark:bg-none dark:bg-white/5 border border-[#D8E4F8] dark:border-white/10 shadow-[0_12px_35px_rgba(15,76,129,0.08)] dark:shadow-none hover:-translate-y-1.5 dark:hover:translate-y-0 hover:shadow-[0_24px_55px_rgba(15,76,129,0.16)] hover:border-blue-300 dark:hover:border-blue-500/50 transition-all duration-300">
+        <span className="inline-block px-3 py-1 mb-4 rounded-full bg-gradient-to-r from-[#0F4C81] to-blue-600 border border-transparent shadow-md shadow-blue-900/20 text-[11px] font-bold uppercase tracking-wider text-white dark:bg-none dark:bg-blue-500/10 dark:border-blue-500/20 dark:text-blue-400 dark:shadow-none">
           {dates}
         </span>
         <h4 className="text-xl sm:text-2xl font-bold text-[#0F4C81] dark:text-white mb-1 transition-colors">
@@ -286,24 +288,26 @@ const ProjectCard = ({ project, category, onOpen }) => {
     <div
       ref={ref}
       onClick={() => onOpen(project)}
-      className={`!p-0 group cursor-pointer relative overflow-hidden !bg-white dark:!bg-white/[0.02] border !border-[#E2E8F0] dark:!border-white/[0.06] !rounded-[32px] dark:!rounded-[18px] shadow-sm dark:shadow-none transition-all duration-300 hover:-translate-y-1 dark:hover:translate-y-0 hover:scale-100 dark:hover:scale-[1.02] hover:shadow-md hover:!border-[#0F4C81]/35 dark:hover:!border-white/[0.06] transform ${
+      className={`!p-0 group cursor-pointer relative overflow-hidden !bg-white dark:!bg-white/[0.02] border !border-[#D8E4F8] dark:!border-white/[0.06] !rounded-[32px] dark:!rounded-[18px] shadow-[0_12px_40px_rgba(15,76,129,0.10)] dark:shadow-none transition-all duration-300 hover:-translate-y-1.5 dark:hover:translate-y-0 hover:scale-100 dark:hover:scale-[1.02] hover:shadow-[0_28px_60px_rgba(15,76,129,0.20)] hover:!border-blue-300 dark:hover:!border-white/[0.06] transform ${
         revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'
       }`}
     >
-      {/* Background Image Container (preserved in dark mode; clean solid white cards in light mode) */}
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#0F4C81] via-blue-500 to-[#F59E0B] dark:hidden z-20" />
+      {/* Background Image Container (soft visible wash in light mode under a white overlay; preserved faint image in dark mode) */}
       <div className="absolute inset-0 z-0 bg-transparent dark:bg-gradient-to-t dark:from-[#0d0d0f] dark:via-[#0d0d0f]/80 dark:to-transparent">
         <img
           src={project.image}
           alt={project.name}
-          className="w-full h-full object-cover opacity-0 dark:opacity-10 group-hover:opacity-0 dark:group-hover:opacity-30 group-hover:scale-110 transition-all duration-1000"
+          className="w-full h-full object-cover opacity-20 dark:opacity-10 group-hover:opacity-35 dark:group-hover:opacity-30 group-hover:scale-110 transition-all duration-1000"
         />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-white via-white/85 to-white/50 dark:hidden" />
       </div>
 
       {/* Card Content */}
       <div className="relative z-10 p-8 sm:p-10 lg:p-14 flex flex-col h-full text-[#1E293B] dark:text-gray-300">
         <div className="flex justify-between items-start gap-4 mb-12 sm:mb-16">
           <span className="whitespace-nowrap text-[10px] font-black uppercase tracking-[0.15em] sm:tracking-[0.4em] text-[#0F4C81] dark:text-blue-400 px-3 py-1.5 sm:px-4 bg-[#0F4C81]/10 dark:bg-blue-500/10 border border-[#0F4C81]/20 dark:border-blue-500/20 rounded-full">{project.type}</span>
-          <div className="p-3 bg-[#FAF9F6] text-[#0F4C81] border border-[#E2E8F0] rounded-2xl group-hover:bg-[#0F4C81] group-hover:text-white transition-all duration-300 shrink-0 dark:bg-white/5 dark:text-gray-200 dark:border-white/10 dark:group-hover:bg-blue-600">
+          <div className="p-3 bg-gradient-to-br from-[#0F4C81] to-blue-600 text-white border border-transparent shadow-md shadow-blue-900/20 rounded-2xl transition-all duration-300 shrink-0 group-hover:scale-110 dark:bg-none dark:bg-white/5 dark:text-gray-200 dark:border-white/10 dark:shadow-none dark:group-hover:bg-blue-600">
             <ArrowUpRight size={24} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-all"/>
           </div>
         </div>
@@ -323,7 +327,7 @@ const ProjectCard = ({ project, category, onOpen }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-xl bg-[#0F4C81] text-white text-[11px] font-bold uppercase tracking-wider hover:bg-[#0D3E6B] transition-colors dark:bg-blue-600 dark:text-white dark:hover:bg-blue-700"
+                className="inline-flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-[#0F4C81] to-blue-700 text-white text-[11px] font-bold uppercase tracking-wider shadow-md shadow-blue-900/20 hover:shadow-lg hover:-translate-y-0.5 transition-all dark:bg-none dark:bg-blue-600 dark:text-white dark:hover:bg-blue-700 dark:shadow-none"
               >
                 <span>Live Preview</span>
                 <ArrowUpRight size={14} />
@@ -400,7 +404,7 @@ const Modal = ({ isOpen, onClose, project }) => {
         onClick={onClose}
       />
       
-      <div className="relative w-full max-w-5xl bg-[#FFFFFF] border border-[#E2E8F0] dark:bg-[#0d0d0f] dark:border-white/10 rounded-[40px] overflow-hidden shadow-2xl transform transition-all animate-in zoom-in-95 duration-300 max-h-[90vh] overflow-y-auto">
+      <div className="relative w-full max-w-5xl bg-gradient-to-b from-white via-white to-[#EFF6FF] dark:bg-none dark:bg-[#0d0d0f] border border-[#D8E4F8] dark:border-white/10 rounded-[40px] overflow-hidden shadow-2xl shadow-blue-900/25 dark:shadow-2xl transform transition-all animate-in zoom-in-95 duration-300 max-h-[90vh] overflow-y-auto">
         <button 
           onClick={onClose}
           aria-label="Close project preview"
@@ -425,7 +429,7 @@ const Modal = ({ isOpen, onClose, project }) => {
                 </p>
                 
                 {/* Project Image Section */}
-                <div className="rounded-3xl overflow-hidden border border-[#E2E8F0] bg-white dark:border-white/10 dark:bg-white/5 aspect-[4/3] md:aspect-video relative group mt-8">
+                <div className="rounded-3xl overflow-hidden border border-[#D8E4F8] bg-white shadow-xl shadow-blue-900/10 dark:border-white/10 dark:bg-white/5 dark:shadow-none aspect-[4/3] md:aspect-video relative group mt-8">
                     {slides.map((slide, index) => (
                       <div 
                         key={index}
@@ -466,7 +470,7 @@ const Modal = ({ isOpen, onClose, project }) => {
                   href={liveUrl} 
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-4 px-10 py-5 bg-[#0F4C81] text-white font-black rounded-[24px] transition-all transform hover:-translate-y-1 hover:bg-[#0D3E6B] dark:bg-white dark:text-black dark:hover:bg-blue-600 dark:hover:text-white group"
+                  className="inline-flex items-center space-x-4 px-10 py-5 bg-gradient-to-r from-[#0F4C81] to-blue-700 text-white font-black rounded-[24px] transition-all transform hover:-translate-y-1 shadow-xl shadow-blue-900/25 hover:shadow-2xl dark:bg-none dark:bg-white dark:text-black dark:hover:bg-blue-600 dark:hover:text-white dark:shadow-none group"
                 >
                   <span className="uppercase tracking-widest text-xs">Live Preview</span>
                   <ArrowUpRight size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
@@ -487,7 +491,7 @@ const Modal = ({ isOpen, onClose, project }) => {
                         key={idx}
                         href={file.url}
                         download
-                        className="group inline-flex items-center justify-between space-x-5 px-6 py-4 bg-[#0F4C81] text-white font-bold rounded-2xl hover:bg-[#0D3E6B] transition-all dark:bg-white dark:text-black dark:hover:bg-blue-600 dark:hover:text-white"
+                        className="group inline-flex items-center justify-between space-x-5 px-6 py-4 bg-gradient-to-r from-[#0F4C81] to-blue-700 text-white font-bold rounded-2xl shadow-lg shadow-blue-900/25 hover:shadow-xl hover:-translate-y-0.5 transition-all dark:bg-none dark:bg-white dark:text-black dark:hover:bg-blue-600 dark:hover:text-white dark:shadow-none"
                       >
                         <span className="text-sm font-bold">{file.label}</span>
                         <Download size={18} className="shrink-0" />
@@ -526,7 +530,7 @@ const ScrollToTop = () => {
   return (
     <button
       onClick={scrollToTop}
-      className={`fixed bottom-8 right-8 z-40 p-3 bg-white backdrop-blur-md border border-[#E2E8F0] text-[#0F4C81] rounded-full shadow-sm hover:bg-[#0F4C81]/10 transition-all duration-500 transform hover:-translate-y-1 dark:bg-white/5 dark:border-blue-500/50 dark:text-white dark:shadow-2xl dark:hover:bg-white/20 ${
+      className={`fixed bottom-8 right-8 z-40 p-3 bg-[#0F4C81] backdrop-blur-md border border-transparent text-white rounded-full shadow-lg shadow-blue-900/25 hover:bg-[#0D3E6B] transition-all duration-500 transform hover:-translate-y-1 dark:bg-white/5 dark:border-blue-500/50 dark:text-white dark:shadow-2xl dark:hover:bg-white/20 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
       }`}
     >
@@ -543,9 +547,9 @@ export default function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [theme, setTheme] = useState(() => {
     try {
-      return window.localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+      return window.localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
     } catch (e) {
-      return 'light';
+      return 'dark';
     }
   });
 
@@ -678,27 +682,34 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#1E293B] dark:bg-[#0a0a0b] dark:text-gray-300 selection:bg-[#0F4C81] selection:text-white font-sans scroll-smooth transition-colors duration-300">
+    <div className="min-h-screen bg-gradient-to-b from-[#FFFFFF] via-[#F8FAFC] to-[#FFF7ED] dark:bg-none dark:bg-[#0a0a0b] text-[#1E293B] dark:text-gray-300 selection:bg-[#0F4C81] selection:text-white font-sans scroll-smooth transition-colors duration-300">
       <Nav theme={theme} onToggleTheme={toggleTheme} />
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center pt-32 pb-16 overflow-hidden bg-[#FAF9F6] dark:bg-transparent transition-colors duration-300">
-        <div className="absolute top-0 left-0 w-full h-full opacity-0 dark:opacity-30 pointer-events-none transition-opacity duration-300">
-          <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-blue-600 rounded-full blur-[150px] animate-pulse" />
-          <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-indigo-900 rounded-full blur-[150px]" />
-          <div className="absolute top-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
+      <section className="relative min-h-screen flex items-center pt-32 pb-16 overflow-hidden bg-gradient-to-b from-white via-[#EFF6FF] to-[#F8FAFC] dark:bg-none dark:bg-transparent transition-colors duration-300">
+        <div className="absolute top-0 left-0 w-full h-full opacity-100 dark:opacity-30 pointer-events-none transition-opacity duration-300">
+          {/* Light-mode decoration: soft colour wash + subtle dot grid (dark keeps its original glows below) */}
+          <div aria-hidden="true" className="absolute inset-0 dark:hidden">
+            <div className="absolute -top-32 -left-32 w-[480px] h-[480px] bg-blue-400/25 rounded-full blur-[130px]" />
+            <div className="absolute top-1/3 -right-32 w-[440px] h-[440px] bg-amber-300/30 rounded-full blur-[130px]" />
+            <div className="absolute bottom-0 left-1/3 w-[380px] h-[380px] bg-indigo-300/20 rounded-full blur-[120px]" />
+          </div>
+          <div aria-hidden="true" className="absolute inset-0 dark:hidden opacity-50" style={{ backgroundImage: 'radial-gradient(circle, rgba(15,76,129,0.13) 1px, transparent 1px)', backgroundSize: '26px 26px' }} />
+          <div className="hidden dark:block absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-blue-600 rounded-full blur-[150px] animate-pulse" />
+          <div className="hidden dark:block absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-indigo-900 rounded-full blur-[150px]" />
+          <div className="hidden dark:block absolute top-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
         </div>
 
         <div className="container mx-auto px-6 relative z-10">
           <div className={`max-w-5xl transition-all duration-1000 transform ${heroRevealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
-            <div className="inline-flex items-center space-x-3 px-4 py-2 rounded-full bg-white border border-[#E2E8F0] mb-8 shadow-sm dark:bg-white/10 dark:border-white/20 dark:shadow-xl dark:backdrop-blur-md">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#0F4C81] dark:bg-blue-500 shadow-none dark:shadow-[0_0_15px_rgba(59,130,246,0.8)]" />
+            <div className="inline-flex items-center space-x-3 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-[#CBDBF5] mb-8 shadow-lg shadow-blue-900/10 dark:bg-white/10 dark:border-white/20 dark:shadow-xl dark:backdrop-blur-md">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#0F4C81] dark:bg-blue-500 shadow-[0_0_0_3px_rgba(15,76,129,0.18)] dark:shadow-[0_0_15px_rgba(59,130,246,0.8)]" />
               <span className="text-[10px] uppercase tracking-[0.4em] font-black text-[#475569] dark:text-white">Technology Entrepreneur · Product Builder</span>
             </div>
             
             <h1 className="text-5xl md:text-9xl font-black text-[#0F4C81] dark:text-white tracking-tighter mb-8 leading-[0.9] md:leading-[0.85] uppercase">
               Yabsra <br />
-              <span className="text-[#0F4C81] dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-blue-400 dark:via-indigo-400 dark:to-blue-600">Yihenew</span>
+              <span className="bg-gradient-to-r from-[#0F4C81] via-blue-600 to-indigo-600 bg-clip-text text-transparent dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-blue-400 dark:via-indigo-400 dark:to-blue-600">Yihenew</span>
             </h1>
 
             <h2 className="text-xl md:text-4xl font-bold text-[#1E293B] dark:text-gray-200 mb-8 tracking-tight">
@@ -710,16 +721,16 @@ export default function App() {
             </p>
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-5 lg:gap-8">
-              <a href="#portfolio" className="px-10 py-4 bg-white text-[#0F4C81] border border-[#0F4C81]/25 font-black rounded-2xl hover:bg-[#0F4C81]/5 hover:border-[#0F4C81]/50 transition-colors duration-300 text-center uppercase tracking-widest text-sm shadow-sm dark:bg-white dark:text-black dark:border-white/10 dark:hover:bg-blue-600 dark:hover:text-white dark:shadow-2xl">
+              <a href="#portfolio" className="px-10 py-4 bg-gradient-to-r from-[#0F4C81] to-blue-700 text-white border border-transparent font-black rounded-2xl transition-all duration-300 text-center uppercase tracking-widest text-sm shadow-xl shadow-blue-900/25 hover:shadow-2xl hover:-translate-y-0.5 dark:bg-none dark:bg-white dark:text-black dark:border-white/10 dark:hover:bg-blue-600 dark:hover:text-white dark:shadow-2xl">
                 View Portfolio
               </a>
-              <a href="#contact" className="px-10 py-4 bg-[#F59E0B] text-[#1E293B] border border-[#F59E0B] font-black rounded-2xl hover:bg-[#D97706] hover:border-[#D97706] transition-colors duration-300 flex items-center justify-center space-x-3 uppercase tracking-widest text-sm shadow-sm hover:shadow-md dark:bg-white/5 dark:text-white dark:border-white/10 dark:hover:bg-white/10 dark:shadow-none">
+              <a href="#contact" className="px-10 py-4 bg-gradient-to-r from-[#F59E0B] to-[#D97706] text-[#1E293B] border border-transparent font-black rounded-2xl transition-all duration-300 flex items-center justify-center space-x-3 uppercase tracking-widest text-sm shadow-lg shadow-amber-600/30 hover:shadow-xl hover:-translate-y-0.5 dark:bg-none dark:bg-white/5 dark:text-white dark:border-white/10 dark:hover:bg-white/10 dark:shadow-none">
                 <span>Contact Me</span>
                 <ChevronRight size={18} />
               </a>
-              <a href="/Yabsra-Yihenew-CV.pdf" download className="px-10 py-4 bg-white text-[#1E293B] border border-[#E2E8F0] font-black rounded-2xl hover:border-[#0F4C81]/40 hover:text-[#0F4C81] transition-colors duration-300 flex items-center justify-center space-x-3 uppercase tracking-widest text-sm shadow-sm dark:bg-white/5 dark:text-white dark:border-white/10 dark:hover:bg-blue-500/20 dark:hover:border-blue-500/40 dark:shadow-none">
+              <a href="/Yabsra-Yihenew-CV.pdf" download className="px-10 py-4 bg-white/90 backdrop-blur-md text-[#1E293B] border border-[#CBDBF5] font-black rounded-2xl hover:border-blue-300 hover:text-[#0F4C81] transition-all duration-300 flex items-center justify-center space-x-3 uppercase tracking-widest text-sm shadow-lg shadow-blue-900/10 hover:shadow-xl hover:-translate-y-0.5 dark:bg-white/5 dark:text-white dark:border-white/10 dark:hover:bg-blue-500/20 dark:hover:border-blue-500/40 dark:shadow-none">
                 <span>Download CV</span>
-                <Download size={18} />
+                <Download size={18} className="text-[#0F4C81] dark:text-blue-400" />
               </a>
             </div>
           </div>
@@ -727,7 +738,7 @@ export default function App() {
       </section>
 
       {/* About & Education Section */}
-      <section id="about" className="!py-44 bg-[#FAF9F6] dark:bg-[#0d0d0f] relative overflow-hidden transition-colors duration-300">
+      <section id="about" className="!py-44 bg-gradient-to-b from-[#EFF6FF] via-[#F8FAFC] to-white dark:bg-none dark:bg-[#0d0d0f] relative overflow-hidden transition-colors duration-300">
         <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             <div className="lg:col-span-2 pl-6 md:pl-12 lg:pl-20">
@@ -744,8 +755,11 @@ export default function App() {
                 </p>
                 
                 <div className="grid sm:grid-cols-2 !gap-8 pt-8">
-                  <div className="!p-8 sm:!p-10 md:!p-12 !rounded-3xl dark:!rounded-[18px] !bg-white dark:!bg-white/[0.02] border !border-[#E2E8F0] dark:!border-white/[0.06] shadow-sm dark:shadow-none transition-all duration-300 min-h-[300px]">
-                    <GraduationCap className="text-[#0F4C81] dark:text-blue-500 mb-4" size={24} />
+                  <div className="relative overflow-hidden !p-8 sm:!p-10 md:!p-12 !rounded-3xl dark:!rounded-[18px] !bg-white dark:!bg-white/[0.02] border !border-[#D8E4F8] dark:!border-white/[0.06] shadow-[0_12px_35px_rgba(15,76,129,0.10)] dark:shadow-none hover:shadow-[0_22px_50px_rgba(15,76,129,0.17)] transition-all duration-300 min-h-[300px]">
+                    <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#0F4C81] via-blue-500 to-[#F59E0B] dark:hidden" />
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0F4C81] to-blue-600 text-white shadow-lg shadow-blue-900/20 dark:bg-none dark:bg-blue-500/10 border border-transparent dark:border-blue-500/20 dark:text-blue-400 flex items-center justify-center mb-5">
+                      <GraduationCap className="text-white dark:text-blue-400" size={24} />
+                    </div>
                     <h5 className="text-[#0F4C81] dark:text-white font-bold mb-3">Education</h5>
                     <div className="space-y-3">
                       <div>
@@ -760,8 +774,11 @@ export default function App() {
                       </div>
                     </div>
                   </div>
-                  <div className="!p-8 sm:!p-10 md:!p-12 !rounded-3xl dark:!rounded-[18px] !bg-white dark:!bg-white/[0.02] border !border-[#E2E8F0] dark:!border-white/[0.06] shadow-sm dark:shadow-none transition-all duration-300 min-h-[300px]">
-                    <Award className="text-[#0F4C81] dark:text-blue-500 mb-4" size={24} />
+                  <div className="relative overflow-hidden !p-8 sm:!p-10 md:!p-12 !rounded-3xl dark:!rounded-[18px] !bg-white dark:!bg-white/[0.02] border !border-[#D8E4F8] dark:!border-white/[0.06] shadow-[0_12px_35px_rgba(15,76,129,0.10)] dark:shadow-none hover:shadow-[0_22px_50px_rgba(15,76,129,0.17)] transition-all duration-300 min-h-[300px]">
+                    <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#0F4C81] via-blue-500 to-[#F59E0B] dark:hidden" />
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0F4C81] to-blue-600 text-white shadow-lg shadow-blue-900/20 dark:bg-none dark:bg-blue-500/10 border border-transparent dark:border-blue-500/20 dark:text-blue-400 flex items-center justify-center mb-5">
+                      <Award className="text-white dark:text-blue-400" size={24} />
+                    </div>
                     <h5 className="text-[#0F4C81] dark:text-white font-bold mb-3">Key Experience</h5>
                     <ul className="text-xs text-[#475569] dark:text-gray-400 space-y-3 leading-relaxed">
                       <li className="flex items-start space-x-2">
@@ -792,7 +809,8 @@ export default function App() {
           {/* Quote card placed under Identity section (full-width) */}
           <div className="mt-16 w-full">
             <div className="container mx-auto px-6">
-              <div className="p-10 md:p-14 rounded-[40px] bg-white border border-[#E2E8F0] dark:bg-transparent dark:bg-gradient-to-br dark:from-blue-600/10 dark:to-transparent dark:border-white/5 relative group overflow-hidden shadow-sm dark:shadow-2xl hover:shadow-md transition-all duration-300 max-w-4xl mx-auto w-full">
+              <div className="p-10 md:p-14 rounded-[40px] bg-white border border-[#CBDBF5] dark:bg-transparent dark:bg-gradient-to-br dark:from-blue-600/10 dark:to-transparent dark:border-white/5 relative group overflow-hidden shadow-[0_20px_55px_rgba(15,76,129,0.12)] dark:shadow-2xl hover:shadow-[0_28px_65px_rgba(15,76,129,0.18)] transition-all duration-300 max-w-4xl mx-auto w-full">
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-blue-100/80 via-white/30 to-amber-100/80 dark:hidden" />
                 <div className="absolute top-0 right-0 p-8 text-[#0F4C81] dark:text-blue-500 opacity-10 group-hover:opacity-20 transition-opacity">
                   <Cpu size={120} />
                 </div>
@@ -805,11 +823,11 @@ export default function App() {
       </section>
 
       {/* Experience Section */}
-      <section id="experience" className="!py-44 bg-[#FAF9F6] dark:bg-[#0a0a0b] relative overflow-hidden transition-colors duration-300">
+      <section id="experience" className="!py-44 bg-gradient-to-b from-white via-[#F8FAFC] to-[#EFF6FF] dark:bg-none dark:bg-[#0a0a0b] relative overflow-hidden transition-colors duration-300">
         <div className="container mx-auto px-6">
           <SectionHeading title="Work Experience" subtitle="Experience" centered />
           <div className="max-w-4xl mx-auto relative">
-            <div className="absolute left-[9px] top-4 bottom-4 w-0.5 bg-[#E2E8F0] dark:bg-white/10" aria-hidden="true" />
+            <div className="absolute left-[9px] top-4 bottom-4 w-0.5 bg-gradient-to-b from-[#0F4C81]/50 via-blue-400/60 to-[#F59E0B]/60 dark:bg-none dark:bg-white/10" aria-hidden="true" />
             <div className="space-y-12">
               {experiences.map((entry) => (
                 <ExperienceItem
@@ -826,7 +844,7 @@ export default function App() {
       </section>
 
       {/* Focus Areas */}
-      <section id="focus" className="!py-44 bg-[#FAF9F6] dark:bg-transparent transition-colors duration-300">
+      <section id="focus" className="!py-44 bg-gradient-to-b from-[#FFFBEB]/80 via-[#F8FAFC] to-[#EFF6FF] dark:bg-none dark:bg-transparent transition-colors duration-300">
         <div className="container mx-auto px-6">
           <SectionHeading title="Core Competencies" subtitle="Focus" centered />
           <div className="grid md:grid-cols-2 lg:grid-cols-4 !gap-6 md:!gap-8">
@@ -859,14 +877,14 @@ export default function App() {
       </section>
 
       {/* Portfolio Section */}
-      <section id="portfolio" className="!py-44 bg-[#FAF9F6] dark:bg-[#0d0d0f] transition-colors duration-300">
+      <section id="portfolio" className="!py-44 bg-gradient-to-b from-white via-[#F8FAFC] to-[#FFFBEB]/70 dark:bg-none dark:bg-[#0d0d0f] transition-colors duration-300">
         <div className="container mx-auto px-6">
           <SectionHeading title="Recent Projects" subtitle="Portfolio" />
           {/* Tech Category */}
           <div className="mb-16">
             <div className="flex items-center space-x-4 mb-10">
-              <div className="w-12 h-12 rounded-2xl bg-[#0F4C81]/10 border border-[#0F4C81]/20 flex items-center justify-center shrink-0 dark:bg-blue-500/10 dark:border-blue-500/20">
-                <Code className="text-[#0F4C81] dark:text-blue-400" size={24} />
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0F4C81] to-blue-600 border border-transparent shadow-lg shadow-blue-900/20 flex items-center justify-center shrink-0 dark:bg-none dark:bg-blue-500/10 dark:border-blue-500/20 dark:shadow-none">
+                <Code className="text-white dark:text-blue-400" size={24} />
               </div>
               <h3 className="text-2xl md:text-4xl font-bold text-[#0F4C81] dark:text-white tracking-tight">Tech Category</h3>
             </div>
@@ -880,8 +898,8 @@ export default function App() {
           {/* Documentation Related */}
           <div className="mt-28 pt-20 border-t border-[#E2E8F0] dark:border-white/5">
             <div className="flex items-center space-x-4 mb-10">
-              <div className="w-12 h-12 rounded-2xl bg-[#0F4C81]/10 border border-[#0F4C81]/20 flex items-center justify-center shrink-0 dark:bg-blue-500/10 dark:border-blue-500/20">
-                <FileText className="text-[#0F4C81] dark:text-blue-400" size={24} />
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0F4C81] to-blue-600 border border-transparent shadow-lg shadow-blue-900/20 flex items-center justify-center shrink-0 dark:bg-none dark:bg-blue-500/10 dark:border-blue-500/20 dark:shadow-none">
+                <FileText className="text-white dark:text-blue-400" size={24} />
               </div>
               <h3 className="text-2xl md:text-4xl font-bold text-[#0F4C81] dark:text-white tracking-tight">Documentation Related</h3>
             </div>
@@ -895,9 +913,11 @@ export default function App() {
       </section>
 
       {/* Vision Section */}
-      <section id="vision" className="!py-44 bg-[#FAF9F6] dark:bg-transparent relative overflow-hidden text-center transition-colors duration-300">
+      <section id="vision" className="!py-44 bg-gradient-to-b from-[#EFF6FF] via-white to-[#FFFBEB]/80 dark:bg-none dark:bg-transparent relative overflow-hidden text-center transition-colors duration-300">
         <div className="container mx-auto px-6">
-          <Rocket className="text-[#0F4C81] dark:text-blue-500 mx-auto mb-8 animate-bounce" size={48} />
+          <div className="mx-auto mb-8 w-20 h-20 rounded-[28px] bg-gradient-to-br from-[#0F4C81] to-blue-600 border border-transparent shadow-xl shadow-blue-900/25 dark:bg-none dark:bg-blue-500/10 dark:border-blue-500/20 dark:shadow-none flex items-center justify-center">
+            <Rocket className="text-white dark:text-blue-500" size={40} />
+          </div>
           <SectionHeading title="The Long Game" subtitle="Vision" centered />
           <div className="max-w-3xl mx-auto space-y-8">
             <p className="text-xl md:text-2xl text-[#475569] dark:text-gray-400 font-medium leading-relaxed italic">
@@ -913,7 +933,7 @@ export default function App() {
       </section>
 
       {/* Contact Section */}
-      <footer id="contact" className="!py-44 border-t border-[#E2E8F0] bg-[#FAF9F6] dark:bg-transparent dark:bg-gradient-to-b dark:from-transparent dark:to-blue-500/10 dark:border-white/5 transition-colors duration-300">
+      <footer id="contact" className="!py-44 border-t border-[#D8E4F8] bg-gradient-to-b from-white via-[#F8FAFC] to-[#DBEAFE]/80 dark:bg-transparent dark:bg-gradient-to-b dark:from-transparent dark:to-blue-500/10 dark:border-white/5 transition-colors duration-300">
         <div className="container mx-auto px-6 text-center">
           <SectionHeading title="Let's Build Something" subtitle="Contact" centered />
           <p className="text-lg md:text-xl text-[#475569] dark:text-gray-400 mb-12 max-w-2xl mx-auto font-medium">
@@ -922,8 +942,8 @@ export default function App() {
           
           <div className="flex flex-col items-center space-y-10 mb-24">
             <a 
-              href="mailto:yabsrayabsra2222@gmail.com" 
-              className="group flex items-center space-x-4 px-12 py-5 bg-[#F59E0B] text-[#1E293B] border border-[#F59E0B] font-black rounded-3xl hover:bg-[#D97706] hover:border-[#D97706] transition-colors duration-300 transform hover:-translate-y-2 shadow-sm hover:shadow-md uppercase tracking-[0.2em] text-sm dark:bg-white dark:text-black dark:border-white/10 dark:hover:bg-blue-600 dark:hover:text-white dark:shadow-2xl dark:shadow-blue-500/20"
+              href="mailto:yabsrayihenew2@gmail.com" 
+              className="group flex items-center space-x-4 px-12 py-5 bg-gradient-to-r from-[#F59E0B] to-[#D97706] text-[#1E293B] border border-transparent font-black rounded-3xl transition-all duration-300 transform hover:-translate-y-2 shadow-xl shadow-amber-600/30 hover:shadow-2xl uppercase tracking-[0.2em] text-sm dark:bg-none dark:bg-white dark:text-black dark:border-white/10 dark:hover:bg-blue-600 dark:hover:text-white dark:shadow-2xl dark:shadow-blue-500/20"
             >
               <Mail size={24} />
               <span>Email Me</span>
@@ -951,20 +971,37 @@ export default function App() {
             </div>
           </div>
 
-          <div className="space-y-4 pt-8 border-t border-[#E2E8F0] dark:border-white/5">
+          <div className="space-y-4 pt-8 border-t border-[#D8E4F8] dark:border-white/5">
             <div className="flex flex-col items-center space-y-4 text-[#1E293B] dark:text-gray-400 font-medium pb-6">
-              <div className="flex items-center space-x-3">
-                <Mail size={18} className="text-[#0F4C81] dark:text-blue-500" />
-                <span>yabsrayabsra2222@gmail.com</span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Phone size={18} className="text-[#0F4C81] dark:text-blue-500" />
+              <a
+                href="mailto:yabsrayihenew2@gmail.com"
+                aria-label="Email Yabsra Yihenew at yabsrayihenew2@gmail.com"
+                title="Email me"
+                className="group inline-flex items-center space-x-3 px-5 py-2.5 rounded-full bg-white/80 dark:bg-white/5 border border-[#D8E4F8] dark:border-white/10 shadow-sm dark:shadow-none hover:shadow-md hover:-translate-y-0.5 hover:text-[#0F4C81] dark:hover:text-white transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C81] dark:focus-visible:ring-blue-400"
+              >
+                <Mail size={18} className="shrink-0 text-[#0F4C81] dark:text-blue-500 transition-transform duration-300 group-hover:scale-110" />
+                <span>yabsrayihenew2@gmail.com</span>
+              </a>
+              <a
+                href="tel:0911365411"
+                aria-label="Call Yabsra Yihenew at 0911365411"
+                title="Call me"
+                className="group inline-flex items-center space-x-3 px-5 py-2.5 rounded-full bg-white/80 dark:bg-white/5 border border-[#D8E4F8] dark:border-white/10 shadow-sm dark:shadow-none hover:shadow-md hover:-translate-y-0.5 hover:text-[#0F4C81] dark:hover:text-white transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C81] dark:focus-visible:ring-blue-400"
+              >
+                <Phone size={18} className="shrink-0 text-[#0F4C81] dark:text-blue-500 transition-transform duration-300 group-hover:scale-110" />
                 <span>0911365411</span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Linkedin size={18} className="text-[#0F4C81] dark:text-blue-500" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/yabsra-yihenew-07ab96174/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Yabsra Yihenew on LinkedIn"
+                title="Yabsra Yihenew on LinkedIn"
+                className="group inline-flex items-center space-x-3 px-5 py-2.5 rounded-full bg-white/80 dark:bg-white/5 border border-[#D8E4F8] dark:border-white/10 shadow-sm dark:shadow-none hover:shadow-md hover:-translate-y-0.5 hover:text-[#0F4C81] dark:hover:text-white transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C81] dark:focus-visible:ring-blue-400"
+              >
+                <Linkedin size={18} className="shrink-0 text-[#0F4C81] dark:text-blue-500 transition-transform duration-300 group-hover:scale-110" />
                 <span>Yabsra Yihenew</span>
-              </div>
+              </a>
             </div>
             <div className="text-[11px] uppercase tracking-[0.5em] text-[#475569] dark:text-gray-400 font-black">
               &copy; 2026 
